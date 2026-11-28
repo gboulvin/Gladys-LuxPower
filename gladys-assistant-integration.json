@@ -8,8 +8,8 @@
     "de": "Überwachen und steuern Sie Ihre LuxPower-Hybridwechselrichter und Batterien.",
     "es": "Supervise y controle sus inversores solares híbridos y baterías LuxPower."
   },
-  "version": "0.9.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-luxpower:0.9.0",
+  "version": "1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-luxpower:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/Gladys-LuxPower/main/cover.png",
   "categories": ["energy"],

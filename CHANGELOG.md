@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
 ### Added
 
 - LuxPower hybrid inverters (SNA, LXP-LB, LXP-12K, LXP-3600 ACS…) as Gladys
@@ -35,4 +37,5 @@ the notes of the version's GitHub Release.
 - Configuration actions: test the connection, change the battery mode.
 - English, French, German and Spanish texts and user documentation.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-LuxPower/commits/main
+[Unreleased]: https://github.com/gboulvin/Gladys-LuxPower/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/gboulvin/Gladys-LuxPower/releases/tag/v1.0.0

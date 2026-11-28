@@ -1,0 +1,982 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "LuxPower",
+  "description": {
+    "en": "Monitor and control your LuxPower hybrid solar inverters and batteries.",
+    "fr": "Supervisez et pilotez vos onduleurs solaires hybrides et batteries LuxPower.",
+    "de": "Überwachen und steuern Sie Ihre LuxPower-Hybridwechselrichter und Batterien.",
+    "es": "Supervise y controle sus inversores solares híbridos y baterías LuxPower."
+  },
+  "version": "0.9.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-luxpower:0.9.0",
+  "gladys_version": ">=5.1.0",
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/Gladys-LuxPower/main/cover.png",
+  "categories": ["energy"],
+  "transports": ["local", "cloud"],
+  "config_schema": [
+    {
+      "key": "cloud_intro",
+      "type": "section",
+      "label": {
+        "en": "Cloud connection (LuxPower View)",
+        "fr": "Connexion cloud (LuxPower View)",
+        "de": "Cloud-Verbindung (LuxPower View)",
+        "es": "Conexión en la nube (LuxPower View)"
+      },
+      "description": {
+        "en": "Use the account and password of the LuxPower View app. Pick the server shown in the app: Europe for most European installations. Leave empty to use the local connection only.",
+        "fr": "Utilisez le compte et le mot de passe de l'application LuxPower View. Choisissez le serveur indiqué dans l'application : Europe pour la plupart des installations européennes. Laissez vide pour n'utiliser que la connexion locale.",
+        "de": "Verwenden Sie Konto und Passwort der LuxPower-View-App. Wählen Sie den in der App angezeigten Server: Europa für die meisten europäischen Anlagen. Leer lassen, um nur die lokale Verbindung zu nutzen.",
+        "es": "Utilice la cuenta y la contraseña de la aplicación LuxPower View. Elija el servidor indicado en la aplicación: Europa para la mayoría de instalaciones europeas. Déjelo vacío para usar solo la conexión local."
+      },
+      "links": [
+        {
+          "url": "https://eu.luxpowertek.com",
+          "label": {
+            "en": "LuxPower portal (Europe)",
+            "fr": "Portail LuxPower (Europe)",
+            "de": "LuxPower-Portal (Europa)",
+            "es": "Portal LuxPower (Europa)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cloud_server",
+      "type": "select",
+      "label": {
+        "en": "Cloud server",
+        "fr": "Serveur cloud",
+        "de": "Cloud-Server",
+        "es": "Servidor en la nube"
+      },
+      "required": false,
+      "default": "eu",
+      "options": [
+        {
+          "value": "eu",
+          "label": {
+            "en": "Europe (eu.luxpowertek.com)",
+            "fr": "Europe (eu.luxpowertek.com)",
+            "de": "Europa (eu.luxpowertek.com)",
+            "es": "Europa (eu.luxpowertek.com)"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "en": "United States (us.luxpowertek.com)",
+            "fr": "États-Unis (us.luxpowertek.com)",
+            "de": "USA (us.luxpowertek.com)",
+            "es": "Estados Unidos (us.luxpowertek.com)"
+          }
+        },
+        {
+          "value": "na",
+          "label": {
+            "en": "Americas (na.luxpowertek.com)",
+            "fr": "Amériques (na.luxpowertek.com)",
+            "de": "Amerika (na.luxpowertek.com)",
+            "es": "América (na.luxpowertek.com)"
+          }
+        },
+        {
+          "value": "sea",
+          "label": {
+            "en": "Asia Pacific (sea.luxpowertek.com)",
+            "fr": "Asie-Pacifique (sea.luxpowertek.com)",
+            "de": "Asien-Pazifik (sea.luxpowertek.com)",
+            "es": "Asia-Pacífico (sea.luxpowertek.com)"
+          }
+        },
+        {
+          "value": "af",
+          "label": {
+            "en": "Middle East & Africa (af.luxpowertek.com)",
+            "fr": "Moyen-Orient et Afrique (af.luxpowertek.com)",
+            "de": "Naher Osten & Afrika (af.luxpowertek.com)",
+            "es": "Oriente Medio y África (af.luxpowertek.com)"
+          }
+        },
+        {
+          "value": "cn",
+          "label": {
+            "en": "China / global (server.luxpowertek.com)",
+            "fr": "Chine / global (server.luxpowertek.com)",
+            "de": "China / global (server.luxpowertek.com)",
+            "es": "China / global (server.luxpowertek.com)"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other (custom URL)",
+            "fr": "Autre (URL personnalisée)",
+            "de": "Andere (eigene URL)",
+            "es": "Otro (URL personalizada)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cloud_custom_url",
+      "type": "string",
+      "label": {
+        "en": "Custom server URL",
+        "fr": "URL du serveur personnalisé",
+        "de": "Eigene Server-URL",
+        "es": "URL del servidor personalizado"
+      },
+      "description": {
+        "en": "Only with the \"Other\" server.",
+        "fr": "Uniquement avec le serveur « Autre ».",
+        "de": "Nur mit dem Server „Andere“.",
+        "es": "Solo con el servidor «Otro»."
+      },
+      "placeholder": {
+        "en": "e.g. https://eu.luxpowertek.com",
+        "fr": "ex. https://eu.luxpowertek.com",
+        "de": "z. B. https://eu.luxpowertek.com",
+        "es": "p. ej. https://eu.luxpowertek.com"
+      },
+      "required": false
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Account",
+        "fr": "Compte",
+        "de": "Konto",
+        "es": "Cuenta"
+      },
+      "placeholder": {
+        "en": "LuxPower View account",
+        "fr": "Compte LuxPower View",
+        "de": "LuxPower-View-Konto",
+        "es": "Cuenta LuxPower View"
+      },
+      "required": false
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": false
+    },
+    {
+      "key": "local_intro",
+      "type": "section",
+      "label": {
+        "en": "Local connection (WiFi/LAN datalogger)",
+        "fr": "Connexion locale (datalogger WiFi/LAN)",
+        "de": "Lokale Verbindung (WLAN/LAN-Datenlogger)",
+        "es": "Conexión local (datalogger WiFi/LAN)"
+      },
+      "description": {
+        "en": "Optional: talk to the inverter directly through its datalogger on your network (TCP port 8000), without the cloud. Give the datalogger a fixed IP address in your router. Both serial numbers are printed on the labels and shown in the LuxPower app.",
+        "fr": "Optionnel : dialogue directement avec l'onduleur via son datalogger sur votre réseau (port TCP 8000), sans le cloud. Donnez une adresse IP fixe au datalogger dans votre box. Les deux numéros de série figurent sur les étiquettes et dans l'application LuxPower.",
+        "de": "Optional: direkte Kommunikation mit dem Wechselrichter über seinen Datenlogger im Netzwerk (TCP-Port 8000), ohne Cloud. Vergeben Sie dem Datenlogger eine feste IP-Adresse im Router. Beide Seriennummern stehen auf den Etiketten und in der LuxPower-App.",
+        "es": "Opcional: comunicación directa con el inversor mediante su datalogger en su red (puerto TCP 8000), sin la nube. Asigne una IP fija al datalogger en su router. Ambos números de serie figuran en las etiquetas y en la aplicación LuxPower."
+      }
+    },
+    {
+      "key": "dongle_host",
+      "type": "string",
+      "label": {
+        "en": "Datalogger IP address",
+        "fr": "Adresse IP du datalogger",
+        "de": "IP-Adresse des Datenloggers",
+        "es": "Dirección IP del datalogger"
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": false
+    },
+    {
+      "key": "dongle_port",
+      "type": "number",
+      "label": {
+        "en": "Datalogger port",
+        "fr": "Port du datalogger",
+        "de": "Port des Datenloggers",
+        "es": "Puerto del datalogger"
+      },
+      "required": false,
+      "default": 8000,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "dongle_serial",
+      "type": "string",
+      "label": {
+        "en": "Datalogger serial number",
+        "fr": "N° de série du datalogger",
+        "de": "Seriennummer des Datenloggers",
+        "es": "N.º de serie del datalogger"
+      },
+      "placeholder": {
+        "en": "10 characters, e.g. BA12345678",
+        "fr": "10 caractères, ex. BA12345678",
+        "de": "10 Zeichen, z. B. BA12345678",
+        "es": "10 caracteres, p. ej. BA12345678"
+      },
+      "required": false
+    },
+    {
+      "key": "inverter_serial",
+      "type": "string",
+      "label": {
+        "en": "Inverter serial number",
+        "fr": "N° de série de l'onduleur",
+        "de": "Seriennummer des Wechselrichters",
+        "es": "N.º de serie del inversor"
+      },
+      "placeholder": {
+        "en": "10 characters, e.g. 1234567890",
+        "fr": "10 caractères, ex. 1234567890",
+        "de": "10 Zeichen, z. B. 1234567890",
+        "es": "10 caracteres, p. ej. 1234567890"
+      },
+      "required": false
+    },
+    {
+      "key": "poll_frequency",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the inverters are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des onduleurs, en secondes (une minute minimum).",
+        "de": "Wie oft die Wechselrichter gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los inversores, en segundos (un minuto como mínimo)."
+      },
+      "required": false,
+      "default": 60,
+      "min": 60,
+      "max": 3600
+    },
+    {
+      "key": "low_battery_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für niedrigen Akkustand (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The \"Battery low\" scene trigger fires when the battery level drops below this value.",
+        "fr": "Le déclencheur de scène « Batterie faible » se déclenche quand le niveau passe sous cette valeur.",
+        "de": "Der Szenen-Auslöser „Akku niedrig“ wird ausgelöst, wenn der Akkustand unter diesen Wert fällt.",
+        "es": "El disparador de escena «Batería baja» se activa cuando el nivel baja de este valor."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 90
+    },
+    {
+      "key": "set_operating_mode",
+      "label": {
+        "en": "Change the battery mode",
+        "fr": "Changer le mode de la batterie",
+        "de": "Batteriemodus ändern",
+        "es": "Cambiar el modo de la batería"
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "default": "self_consumption",
+          "options": [
+            {
+              "value": "self_consumption",
+              "label": {
+                "en": "Self-consumption (normal)",
+                "fr": "Autoconsommation (normal)",
+                "de": "Eigenverbrauch (normal)",
+                "es": "Autoconsumo (normal)"
+              }
+            },
+            {
+              "value": "ac_charge",
+              "label": {
+                "en": "AC charge from the grid",
+                "fr": "Charge depuis le réseau (AC)",
+                "de": "Netzladung (AC)",
+                "es": "Carga desde la red (AC)"
+              }
+            },
+            {
+              "value": "forced_charge",
+              "label": {
+                "en": "Forced charge",
+                "fr": "Charge forcée",
+                "de": "Zwangsladung",
+                "es": "Carga forzada"
+              }
+            },
+            {
+              "value": "forced_discharge",
+              "label": {
+                "en": "Forced discharge",
+                "fr": "Décharge forcée",
+                "de": "Zwangsentladung",
+                "es": "Descarga forzada"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "grid_outage",
+      "label": {
+        "en": "Grid outage",
+        "fr": "Coupure du réseau",
+        "de": "Netzausfall",
+        "es": "Corte de la red"
+      },
+      "description": {
+        "en": "The inverter lost the public grid and runs on its backup (EPS) output.",
+        "fr": "L'onduleur a perdu le réseau public et fonctionne sur sa sortie de secours (EPS).",
+        "de": "Der Wechselrichter hat das öffentliche Netz verloren und läuft über seinen Notstromausgang (EPS).",
+        "es": "El inversor perdió la red pública y funciona con su salida de respaldo (EPS)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "grid_voltage",
+          "type": "number",
+          "label": {
+            "en": "Grid voltage (V)",
+            "fr": "Tension réseau (V)",
+            "de": "Netzspannung (V)",
+            "es": "Tensión de red (V)"
+          }
+        },
+        {
+          "key": "serial",
+          "type": "string",
+          "label": {
+            "en": "Inverter serial",
+            "fr": "N° de série de l'onduleur",
+            "de": "Seriennummer des Wechselrichters",
+            "es": "N.º de serie del inversor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grid_restored",
+      "label": {
+        "en": "Grid restored",
+        "fr": "Retour du réseau",
+        "de": "Netz wiederhergestellt",
+        "es": "Red restablecida"
+      },
+      "description": {
+        "en": "The public grid is back after an outage.",
+        "fr": "Le réseau public est revenu après une coupure.",
+        "de": "Das öffentliche Netz ist nach einem Ausfall wieder da.",
+        "es": "La red pública ha vuelto tras un corte."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "grid_voltage",
+          "type": "number",
+          "label": {
+            "en": "Grid voltage (V)",
+            "fr": "Tension réseau (V)",
+            "de": "Netzspannung (V)",
+            "es": "Tensión de red (V)"
+          }
+        },
+        {
+          "key": "serial",
+          "type": "string",
+          "label": {
+            "en": "Inverter serial",
+            "fr": "N° de série de l'onduleur",
+            "de": "Seriennummer des Wechselrichters",
+            "es": "N.º de serie del inversor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Akku niedrig",
+        "es": "Batería baja"
+      },
+      "description": {
+        "en": "The battery level dropped below the threshold of the configuration.",
+        "fr": "Le niveau de la batterie est passé sous le seuil de la configuration.",
+        "de": "Der Akkustand ist unter die konfigurierte Schwelle gefallen.",
+        "es": "El nivel de la batería bajó del umbral de la configuración."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "grid_voltage",
+          "type": "number",
+          "label": {
+            "en": "Grid voltage (V)",
+            "fr": "Tension réseau (V)",
+            "de": "Netzspannung (V)",
+            "es": "Tensión de red (V)"
+          }
+        },
+        {
+          "key": "serial",
+          "type": "string",
+          "label": {
+            "en": "Inverter serial",
+            "fr": "N° de série de l'onduleur",
+            "de": "Seriennummer des Wechselrichters",
+            "es": "N.º de serie del inversor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_full",
+      "label": {
+        "en": "Battery full",
+        "fr": "Batterie pleine",
+        "de": "Akku voll",
+        "es": "Batería llena"
+      },
+      "description": {
+        "en": "The battery reached 100 %.",
+        "fr": "La batterie a atteint 100 %.",
+        "de": "Der Akku hat 100 % erreicht.",
+        "es": "La batería alcanzó el 100 %."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "grid_voltage",
+          "type": "number",
+          "label": {
+            "en": "Grid voltage (V)",
+            "fr": "Tension réseau (V)",
+            "de": "Netzspannung (V)",
+            "es": "Tensión de red (V)"
+          }
+        },
+        {
+          "key": "serial",
+          "type": "string",
+          "label": {
+            "en": "Inverter serial",
+            "fr": "N° de série de l'onduleur",
+            "de": "Seriennummer des Wechselrichters",
+            "es": "N.º de serie del inversor"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "set_operating_mode",
+      "label": {
+        "en": "Set the battery mode",
+        "fr": "Régler le mode de la batterie",
+        "de": "Batteriemodus einstellen",
+        "es": "Ajustar el modo de la batería"
+      },
+      "description": {
+        "en": "Self-consumption, AC charge, forced charge or forced discharge.",
+        "fr": "Autoconsommation, charge réseau, charge forcée ou décharge forcée.",
+        "de": "Eigenverbrauch, Netzladung, Zwangsladung oder Zwangsentladung.",
+        "es": "Autoconsumo, carga de red, carga forzada o descarga forzada."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "default": "self_consumption",
+          "options": [
+            {
+              "value": "self_consumption",
+              "label": {
+                "en": "Self-consumption (normal)",
+                "fr": "Autoconsommation (normal)",
+                "de": "Eigenverbrauch (normal)",
+                "es": "Autoconsumo (normal)"
+              }
+            },
+            {
+              "value": "ac_charge",
+              "label": {
+                "en": "AC charge from the grid",
+                "fr": "Charge depuis le réseau (AC)",
+                "de": "Netzladung (AC)",
+                "es": "Carga desde la red (AC)"
+              }
+            },
+            {
+              "value": "forced_charge",
+              "label": {
+                "en": "Forced charge",
+                "fr": "Charge forcée",
+                "de": "Zwangsladung",
+                "es": "Carga forzada"
+              }
+            },
+            {
+              "value": "forced_discharge",
+              "label": {
+                "en": "Forced discharge",
+                "fr": "Décharge forcée",
+                "de": "Zwangsentladung",
+                "es": "Descarga forzada"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "applied",
+          "type": "boolean",
+          "label": {
+            "en": "Mode applied",
+            "fr": "Mode appliqué",
+            "de": "Modus angewendet",
+            "es": "Modo aplicado"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Current mode",
+            "fr": "Mode actuel",
+            "de": "Aktueller Modus",
+            "es": "Modo actual"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_battery_limits",
+      "label": {
+        "en": "Set the battery limits",
+        "fr": "Régler les limites de la batterie",
+        "de": "Batteriegrenzen einstellen",
+        "es": "Ajustar los límites de la batería"
+      },
+      "description": {
+        "en": "Change only the values you fill in.",
+        "fr": "Seules les valeurs renseignées sont modifiées.",
+        "de": "Nur die ausgefüllten Werte werden geändert.",
+        "es": "Solo se cambian los valores indicados."
+      },
+      "timeout_seconds": 90,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        },
+        {
+          "key": "ac_charge_soc_limit",
+          "type": "number",
+          "label": {
+            "en": "Stop AC charge at (%)",
+            "fr": "Arrêt de la charge réseau à (%)",
+            "de": "Netzladung stoppen bei (%)",
+            "es": "Detener carga de red al (%)"
+          },
+          "description": {
+            "en": "Battery level at which charging from the grid stops.",
+            "fr": "Niveau auquel la charge depuis le réseau s'arrête.",
+            "de": "Akkustand, bei dem die Netzladung stoppt.",
+            "es": "Nivel al que se detiene la carga desde la red."
+          },
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "discharge_cutoff_soc",
+          "type": "number",
+          "label": {
+            "en": "Discharge cut-off (%)",
+            "fr": "Seuil de fin de décharge (%)",
+            "de": "Entladeschluss (%)",
+            "es": "Corte de descarga (%)"
+          },
+          "description": {
+            "en": "The battery stops discharging below this level (on-grid).",
+            "fr": "La batterie cesse de se décharger sous ce niveau (sur réseau).",
+            "de": "Unter diesem Stand entlädt der Akku nicht weiter (Netzbetrieb).",
+            "es": "La batería deja de descargarse por debajo de este nivel (con red)."
+          },
+          "min": 0,
+          "max": 90
+        },
+        {
+          "key": "charge_power_percent",
+          "type": "number",
+          "label": {
+            "en": "Charge power (%)",
+            "fr": "Puissance de charge (%)",
+            "de": "Ladeleistung (%)",
+            "es": "Potencia de carga (%)"
+          },
+          "description": {
+            "en": "Maximum charge power, in % of the rated power.",
+            "fr": "Puissance de charge maximale, en % de la puissance nominale.",
+            "de": "Maximale Ladeleistung in % der Nennleistung.",
+            "es": "Potencia de carga máxima, en % de la potencia nominal."
+          },
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "discharge_power_percent",
+          "type": "number",
+          "label": {
+            "en": "Discharge power (%)",
+            "fr": "Puissance de décharge (%)",
+            "de": "Entladeleistung (%)",
+            "es": "Potencia de descarga (%)"
+          },
+          "description": {
+            "en": "Maximum discharge power, in % of the rated power.",
+            "fr": "Puissance de décharge maximale, en % de la puissance nominale.",
+            "de": "Maximale Entladeleistung in % der Nennleistung.",
+            "es": "Potencia de descarga máxima, en % de la potencia nominal."
+          },
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "outputs": [
+        {
+          "key": "applied",
+          "type": "boolean",
+          "label": {
+            "en": "Limits applied",
+            "fr": "Limites appliquées",
+            "de": "Grenzen angewendet",
+            "es": "Límites aplicados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "read_inverter",
+      "label": {
+        "en": "Read the inverter",
+        "fr": "Lire l'onduleur",
+        "de": "Wechselrichter auslesen",
+        "es": "Leer el inversor"
+      },
+      "description": {
+        "en": "Fresh values for the following actions of the scene.",
+        "fr": "Valeurs fraîches pour les actions suivantes de la scène.",
+        "de": "Aktuelle Werte für die folgenden Aktionen der Szene.",
+        "es": "Valores actuales para las siguientes acciones de la escena."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Batteriestand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "pv_power",
+          "type": "number",
+          "label": {
+            "en": "Solar power (W)",
+            "fr": "Puissance solaire (W)",
+            "de": "Solarleistung (W)",
+            "es": "Potencia solar (W)"
+          }
+        },
+        {
+          "key": "consumption_power",
+          "type": "number",
+          "label": {
+            "en": "House consumption (W)",
+            "fr": "Consommation de la maison (W)",
+            "de": "Hausverbrauch (W)",
+            "es": "Consumo de la casa (W)"
+          }
+        },
+        {
+          "key": "grid_import_power",
+          "type": "number",
+          "label": {
+            "en": "Grid import (W)",
+            "fr": "Import réseau (W)",
+            "de": "Netzbezug (W)",
+            "es": "Importación de red (W)"
+          }
+        },
+        {
+          "key": "grid_export_power",
+          "type": "number",
+          "label": {
+            "en": "Grid export (W)",
+            "fr": "Export réseau (W)",
+            "de": "Netzeinspeisung (W)",
+            "es": "Exportación a red (W)"
+          }
+        },
+        {
+          "key": "battery_power",
+          "type": "number",
+          "label": {
+            "en": "Battery power (W, + charging)",
+            "fr": "Puissance batterie (W, + en charge)",
+            "de": "Batterieleistung (W, + Laden)",
+            "es": "Potencia de batería (W, + cargando)"
+          }
+        },
+        {
+          "key": "grid_connected",
+          "type": "boolean",
+          "label": {
+            "en": "Grid available",
+            "fr": "Réseau disponible",
+            "de": "Netz verfügbar",
+            "es": "Red disponible"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Battery mode",
+            "fr": "Mode de la batterie",
+            "de": "Batteriemodus",
+            "es": "Modo de la batería"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "luxpower_overview",
+      "label": {
+        "en": "LuxPower overview",
+        "fr": "Aperçu LuxPower",
+        "de": "LuxPower-Übersicht",
+        "es": "Resumen LuxPower"
+      },
+      "description": {
+        "en": "Battery, solar, house and grid at a glance, with the battery mode.",
+        "fr": "Batterie, solaire, maison et réseau d'un coup d'œil, avec le mode batterie.",
+        "de": "Akku, Solar, Haus und Netz auf einen Blick, mit dem Batteriemodus.",
+        "es": "Batería, solar, casa y red de un vistazo, con el modo de batería."
+      },
+      "icon": "sun",
+      "action_timeout_seconds": 60,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Inverter",
+            "fr": "Onduleur",
+            "de": "Wechselrichter",
+            "es": "Inversor"
+          }
+        }
+      ]
+    }
+  ]
+}
